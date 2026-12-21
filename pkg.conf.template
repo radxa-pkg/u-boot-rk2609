@@ -2,7 +2,13 @@
   "*": {
     "Releases": [
       "rk3576-trixie",
-      "rk3576-trixie-test"
+      "rk3576-trixie-test",
+      "rk3582-trixie",
+      "rk3582-trixie-test",
+      "rk3588-trixie",
+      "rk3588-trixie-test",
+      "rk3588s2-trixie",
+      "rk3588s2-trixie-test"
     ]
   }
 }
