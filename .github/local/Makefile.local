@@ -9,11 +9,14 @@ PACKING_VARIANTS := "" "_SPINOR"
 # $2: Variant
 define pack_uboot
 	set -e; \
-	if [ -f "rkbin/RKBOOT/$(subst rk,RK,$(1))MINIALL_V5$(2).ini" ]; then \
+	base="rkbin/RKBOOT/$(subst rk,RK,$(1))MINIALL"; \
+	ini="$${base}_V5$(2).ini"; \
+	[ -f "$$ini" ] || ini="$${base}$(2).ini"; \
+	if [ -f "$$ini" ]; then \
 		sed -e "s|^FlashBoot=.*|FlashBoot=$(CURDIR)/src/spl/u-boot-spl.bin|" \
 		    -e "s|^PATH=.*|PATH=$(CURDIR)/out/$@/rkboot$(2).bin|" \
 		    -e "s|^IDB_PATH=.*|IDB_PATH=$(CURDIR)/out/$@/idblock$(2).img|" \
-		    "rkbin/RKBOOT/$(subst rk,RK,$(1))MINIALL_V5$(2).ini" > "out/.pack/$@$(2).ini"; \
+		    "$$ini" > "out/.pack/$@$(2).ini"; \
 		(cd rkbin && tools/boot_merger "$(CURDIR)/out/.pack/$@$(2).ini"); \
 	fi;
 endef
@@ -28,7 +31,7 @@ endef
 # Install U-Boot binaries
 # $1: SoC
 define install_uboot
-	test -f "rkbin/RKBOOT/$(subst rk,RK,$(1))MINIALL_V5.ini"
+	test -f "rkbin/RKBOOT/$(subst rk,RK,$(1))MINIALL_V5.ini" || test -f "rkbin/RKBOOT/$(subst rk,RK,$(1))MINIALL.ini"
 	mkdir -p out/$@ out/.pack
 	$(foreach variant,$(PACKING_VARIANTS),$(call pack_uboot,$(1),$(variant)))
 	install -m 0644 src/u-boot.itb "out/$@/"
