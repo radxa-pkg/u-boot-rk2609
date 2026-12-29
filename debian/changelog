@@ -1,3 +1,21 @@
+u-boot-rk2609 (2025.04-3) unstable; urgency=medium
+
+  [ Xinming Chen ]
+  * fix: fall back to MINIALL.ini when the V5 loader config is missing
+  * feat: add radxa-rk3572
+  * feat: add RK3572 Trixie release targets
+  * chore: update submodules
+
+  [ Ken ]
+  * feat: add rk3588, rk3582 and rk3588s2 trixie source
+  * feat: add rock 5d and rock 5d spi deb build
+
+  [ Ken Wang ]
+  * feat: add rock-5d and rock-5b-spi
+  * chore: update submodules
+
+ -- "Radxa Computer (Shenzhen) Co., Ltd." <dev@radxa.com>  Tue, 29 Dec 2026 07:54:51 +0000
+
 u-boot-rk2609 (2025.04-2) unstable; urgency=medium
 
   [ ZHANG Yuntian ]
