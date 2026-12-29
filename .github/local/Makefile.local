@@ -68,3 +68,5 @@ endef
 $(eval $(call uboot_targets,radxa-rk3572,rk3572,radxa-zero-4w-rk3572_defconfig))
 $(eval $(call uboot_targets,radxa-rk3576,rk3576,rock-4d-rk3576_defconfig))
 $(eval $(call uboot_targets,radxa-rk3576-spi,rk3576,rock-4d-spi-rk3576_defconfig))
+$(eval $(call uboot_targets,rock-5d,rk3588,rock-5d-rk3588s_defconfig))
+$(eval $(call uboot_targets,rock-5d-spi,rk3588,rock-5d-spi-rk3588s_defconfig))
